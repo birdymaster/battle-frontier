@@ -2,120 +2,172 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chapter Four — Battle Lobby</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nexus Frontline — Season 4 Lobby</title>
 <style>
-:root{--cyan:#00d8ff;--gold:#f6c84b;--ink:#07152a;--panel:rgba(5,18,39,.88);--line:rgba(151,218,255,.28)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07162b;color:white;font-family:Roboto,Arial,sans-serif}
-#scene{position:fixed;inset:0;z-index:0}
-#scene canvas{display:block;width:100%;height:100%}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,11,28,.82) 0%,rgba(3,15,34,.28) 34%,rgba(3,15,34,.04) 62%,rgba(3,15,34,.62) 100%),linear-gradient(0deg,rgba(2,10,25,.72),transparent 35%,rgba(2,10,25,.35))}
-.top{position:fixed;z-index:3;left:0;right:0;top:0;height:76px;display:flex;align-items:center;padding:0 28px;background:linear-gradient(180deg,rgba(3,12,28,.94),rgba(3,12,28,.38));border-bottom:1px solid rgba(255,255,255,.1)}
-.logo{font-family:'Barlow Condensed';font-weight:900;font-style:italic;font-size:25px;letter-spacing:1px;line-height:.82;margin-right:36px;text-shadow:0 2px 12px #00bfff}.logo small{display:block;font-size:10px;letter-spacing:4px;color:#b6eaff;text-align:center;margin-top:5px}
-nav{display:flex;gap:4px;height:100%;align-items:center}nav button{height:100%;padding:0 19px;border:0;background:transparent;color:#d7e9f6;font-family:'Barlow Condensed';font-weight:800;font-size:19px;letter-spacing:.7px;cursor:pointer;position:relative}nav button.active{color:white;background:linear-gradient(180deg,transparent,rgba(0,204,255,.14))}nav button.active:after{content:"";height:4px;position:absolute;bottom:0;left:12px;right:12px;background:var(--cyan);box-shadow:0 0 14px var(--cyan)}
-.account{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:12px;color:#d5e8f8}.avatar{width:34px;height:34px;border:2px solid #bcecff;background:linear-gradient(135deg,#168ac4,#142c54);display:grid;place-items:center;font-weight:900;clip-path:polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)}
-.left{position:fixed;z-index:3;left:28px;top:112px;width:245px}.season{font-family:'Barlow Condensed';font-weight:900;font-size:16px;letter-spacing:2px;color:#9beaff;text-transform:uppercase}.chapter{font-family:'Barlow Condensed';font-size:47px;line-height:.9;font-weight:900;text-transform:uppercase;text-shadow:0 3px 16px #00162d;margin:7px 0 18px}.challenge{border-left:4px solid var(--gold);padding:8px 12px;background:linear-gradient(90deg,rgba(3,17,38,.82),transparent);margin-bottom:9px}.challenge b{display:block;font-family:'Barlow Condensed';font-size:17px;letter-spacing:.5px}.challenge span{font-size:11px;color:#a9c5da}.progress{height:4px;background:#29445c;margin-top:8px}.progress i{display:block;height:100%;width:62%;background:var(--gold)}
-.right{position:fixed;z-index:3;right:25px;top:104px;width:218px;text-align:right}.mode{font-family:'Barlow Condensed';font-size:23px;font-weight:900;text-transform:uppercase;text-shadow:0 2px 8px #001}.mode small{display:block;font:700 10px Roboto;color:#9bdcff;letter-spacing:2px;margin-top:3px}.party{margin-top:17px;background:rgba(4,18,40,.66);border:1px solid var(--line);padding:10px;text-align:left}.partyhead{font:800 12px 'Barlow Condensed';letter-spacing:1px;color:#9fe8ff;margin-bottom:9px}.slot{height:34px;border:1px dashed rgba(180,225,255,.34);display:flex;align-items:center;padding:0 9px;margin-top:5px;color:#9db6ca;font-size:11px}.slot strong{color:white;margin-right:7px}
-.bottom{position:fixed;z-index:4;left:0;right:0;bottom:0;padding:0 28px 22px;display:flex;align-items:flex-end;justify-content:space-between;pointer-events:none}
-.bottom>*{pointer-events:auto}.player{font-size:12px;color:#b9d1e4;text-shadow:0 2px 4px #001}.player b{display:block;font:900 20px 'Barlow Condensed';color:white;letter-spacing:1px}.center-actions{display:flex;align-items:flex-end;gap:10px}.ready{border:0;background:linear-gradient(180deg,#21d9ff,#0877d8);color:white;font:900 25px 'Barlow Condensed';letter-spacing:1.2px;padding:13px 64px;min-width:250px;cursor:pointer;box-shadow:0 4px 0 #064b91,0 0 25px rgba(0,190,255,.25);transform:skewX(-5deg);text-shadow:0 2px 2px #07528c}.ready:hover{filter:brightness(1.15)}.ready:active{transform:skewX(-5deg) translateY(3px);box-shadow:0 1px 0 #064b91}.invite{background:rgba(5,19,40,.86);border:1px solid var(--line);color:white;padding:13px 18px;font:800 15px 'Barlow Condensed';cursor:pointer}.currency{font-weight:900;color:#ffe58b;font-size:14px}
-.selector{position:fixed;z-index:5;left:50%;bottom:96px;transform:translateX(-50%);display:flex;gap:8px;max-width:70vw;overflow-x:auto;padding:8px 10px;background:rgba(4,16,36,.78);border:1px solid rgba(155,220,255,.22);backdrop-filter:blur(8px)}
-.skin{width:54px;height:58px;flex:0 0 54px;border:2px solid rgba(174,223,255,.28);background:linear-gradient(145deg,rgba(27,70,110,.9),rgba(6,20,44,.95));cursor:pointer;position:relative;display:grid;place-items:center}.skin:before{content:"";width:22px;height:28px;background:var(--skin);clip-path:polygon(25% 0,75% 0,100% 35%,82% 100%,18% 100%,0 35%)}.skin.selected{border-color:var(--gold);box-shadow:0 0 13px rgba(255,204,76,.55)}.skin span{position:absolute;bottom:2px;font-size:7px;letter-spacing:.4px;color:#d8ecfa}
-.toast{position:fixed;z-index:9;left:50%;top:88px;transform:translate(-50%,-12px);padding:10px 18px;background:rgba(4,21,43,.94);border:1px solid #59dfff;color:#eafaff;font:700 13px 'Barlow Condensed';letter-spacing:1px;opacity:0;transition:.22s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-.hint{position:fixed;z-index:3;left:50%;top:84px;transform:translateX(-50%);font-size:10px;color:rgba(224,244,255,.72);letter-spacing:1.4px;text-transform:uppercase}
-#loading{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#07162b;font:900 24px 'Barlow Condensed';letter-spacing:3px;color:#bcefff;transition:opacity .5s}
-@media(max-width:760px){.top{height:62px;padding:0 12px}.logo{font-size:18px;margin-right:8px}nav button{padding:0 8px;font-size:14px}.account{display:none}.left{left:13px;top:85px;width:155px}.chapter{font-size:35px}.challenge{padding:6px}.right{right:12px;top:83px;width:135px}.mode{font-size:18px}.party{padding:6px}.bottom{padding:0 12px 14px}.ready{min-width:145px;padding:11px 20px;font-size:20px}.invite{padding:11px 9px}.player b{font-size:16px}.selector{bottom:78px;max-width:92vw}.hint{display:none}}
+:root{--cyan:#24d8ff;--blue:#0879e8;--navy:#061a43;--panel:rgba(9,31,72,.78);--yellow:#ffe600}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071c3b;color:#fff;font-family:Arial,Helvetica,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#shade{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,12,34,.55),transparent 43%,rgba(2,12,34,.18)),linear-gradient(0deg,rgba(0,12,38,.48),transparent 24%);pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;height:48px;display:flex;align-items:center;justify-content:center;gap:clamp(7px,1.5vw,24px);background:linear-gradient(180deg,rgba(2,16,45,.78),rgba(2,16,45,.12));z-index:4}
+.brand{position:absolute;left:14px;font-weight:900;font-size:12px;letter-spacing:1px;color:#c9efff}
+.nav{height:100%;display:flex;align-items:center;gap:clamp(5px,1.1vw,18px)}
+.nav button{border:0;background:transparent;color:#e8f5ff;font-size:clamp(9px,1.05vw,13px);font-weight:900;padding:9px 10px;cursor:pointer;text-shadow:0 1px 4px #001}
+.nav button.active{background:#f4f7ff;color:#14254b;box-shadow:0 2px 8px #0018}
+.currency{position:absolute;right:14px;display:flex;gap:7px;align-items:center;font-weight:900}
+.pill{background:#0758c7;border:2px solid #47bfff;padding:6px 10px;min-width:62px;text-align:center;box-shadow:0 0 12px #009dff55}
+.leftpanel{position:fixed;left:2.2%;top:15%;width:min(285px,30vw);max-height:72%;overflow:auto;padding:16px 15px;background:var(--panel);border:1px solid #8ccfff55;box-shadow:0 5px 20px #0018;z-index:3;backdrop-filter:blur(5px)}
+.season{font-size:clamp(12px,1.2vw,16px);font-weight:900;color:#d7f4ff;letter-spacing:.8px}
+.season strong{display:block;font-size:clamp(23px,2.4vw,34px);font-style:italic;color:#fff;margin-top:3px}
+.level{margin-top:13px;color:#29e2ff;font-weight:900;font-size:14px}
+.bar{height:9px;background:#172d50;margin:7px 0 17px}.bar i{display:block;width:62%;height:100%;background:linear-gradient(90deg,#7b27ff,#d14cff)}
+.paneltitle{font-size:12px;color:#39e5ff;font-weight:900;margin:10px 0}
+.challenge{display:flex;gap:10px;align-items:center;border-bottom:1px solid #ffffff20;padding:8px 0;font-size:11px}
+.badge{width:31px;height:31px;border-radius:50%;border:2px solid #71cfff;background:#164c8c;display:grid;place-items:center;font-size:16px;flex:none}
+.challenge b{display:block;color:#fff;margin-bottom:3px}.challenge small{color:#ffec45;font-weight:900}
+.rightpanel{position:fixed;right:2.2%;bottom:18%;width:min(260px,28vw);z-index:3;text-align:center}
+.feature{background:linear-gradient(135deg,#8a1c3b,#182d70);border:2px solid #38aaff;padding:15px 8px;margin-bottom:12px;min-height:72px;box-shadow:0 4px 15px #0018}
+.feature b{font-size:clamp(12px,1.5vw,18px);font-style:italic}
+.mode{background:rgba(5,26,65,.78);padding:12px;border:1px solid #6bcaff66}
+.mode strong{font-size:clamp(22px,2.2vw,30px);font-style:italic}
+.mode small{display:block;color:#35eaff;font-weight:900;margin:2px 0 10px}
+.change{width:100%;padding:10px;border:2px solid #13bfff;background:#087ed4;color:white;font-weight:900;font-size:13px;cursor:pointer}
+.play{width:100%;margin-top:12px;padding:16px 8px;background:var(--yellow);color:#111;border:0;transform:skew(-7deg);font-weight:1000;font-size:clamp(22px,2.4vw,32px);font-style:italic;cursor:pointer;box-shadow:0 4px 0 #9b8c00}
+.play span{display:block;transform:skew(7deg)}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:42px;background:linear-gradient(90deg,#091a88,#071b68);border-top:2px solid #243eff;display:flex;align-items:center;justify-content:center;color:#7deaff;font-size:11px;font-weight:900;z-index:4}
+.bottom .right{position:absolute;right:18px;color:#b9eaff}
+.profile{position:fixed;top:63px;left:50%;transform:translateX(-50%);z-index:3;text-align:center;text-shadow:0 2px 5px #001;font-size:12px;font-weight:900}
+.profile .status{color:#ff5252;margin-top:3px}
+#locker,#battlepass{display:none;position:fixed;inset:48px 0 42px;background:linear-gradient(135deg,#0759c9,#052a87 65%,#061d64);z-index:2}
+#locker .title,#battlepass .title{position:absolute;top:7%;left:4%;font-size:clamp(25px,4vw,48px);font-weight:1000;font-style:italic;text-shadow:0 3px 7px #001}
+.items{position:absolute;left:4%;top:25%;width:40%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.item{aspect-ratio:1;background:linear-gradient(145deg,#e238bd,#5410a4);border:2px solid #ff8ef2;display:grid;place-items:center;font-size:clamp(20px,4vw,42px);box-shadow:inset 0 0 20px #fff3}
+.item.selected{outline:4px solid #ffe600}
+#locker .hint,#battlepass .hint{position:absolute;bottom:8%;left:4%;font-weight:900;color:#aeeaff}
+#battlepass .cards{position:absolute;inset:25% 10% 15%;display:flex;justify-content:center;gap:2%;align-items:center}
+.card{width:23%;height:80%;background:linear-gradient(145deg,#36b8ff,#102a83);border:3px solid #8deaff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:1000;font-size:clamp(13px,2vw,24px);box-shadow:0 8px 18px #0018}
+#toast{position:fixed;left:50%;bottom:58px;transform:translateX(-50%);z-index:9;background:#062a61e8;border:1px solid #55dfff;padding:10px 16px;font-weight:900;font-size:12px;display:none}
+#characters{position:fixed;left:50%;bottom:54px;transform:translateX(-50%);z-index:5;display:flex;gap:7px}
+#characters button{background:#063b83cc;border:1px solid #79dfff;color:white;padding:7px 10px;font-weight:900;font-size:11px}
+#characters button.active{background:#fff;color:#09204b;border:2px solid #ffe600}
+@media(max-width:650px){
+ .brand{display:none}.top{justify-content:flex-start;padding-left:5px}.nav{gap:0}.nav button{padding:9px 6px;font-size:8px}.currency{right:4px;top:49px}.leftpanel{top:13%;left:2%;width:43%;padding:9px;max-height:68%}.challenge{font-size:9px;padding:5px 0}.badge{width:25px;height:25px;font-size:12px}.rightpanel{right:2%;bottom:17%;width:38%}.feature{min-height:48px;padding:8px 3px}.mode{padding:7px}.change{padding:7px;font-size:10px}.play{padding:12px 5px}.profile{top:58px;font-size:10px}#characters{bottom:48px;gap:3px}#characters button{padding:6px 7px;font-size:9px}.bottom{height:35px;font-size:9px}
+}
 </style>
 </head>
 <body>
-<div id="scene"></div><div class="vignette"></div><div id="loading">LOADING LOBBY...</div>
+<canvas id="scene"></canvas><div id="shade"></div>
 <header class="top">
- <div class="logo">BATTLE<br>FRONTIER<small>CHAPTER FOUR</small></div>
- <nav>
-  <button class="active" data-tab="PLAY">PLAY</button><button data-tab="BATTLE PASS">BATTLE PASS</button><button data-tab="CHALLENGES">CHALLENGES</button><button data-tab="LOCKER">LOCKER</button><button data-tab="ITEM SHOP">ITEM SHOP</button><button data-tab="CAREER">CAREER</button>
+ <div class="brand">NEXUS FRONTLINE</div>
+ <nav class="nav">
+  <button class="active" data-tab="play">PLAY</button><button data-tab="battlepass">BATTLE PASS</button><button data-tab="compete">COMPETE</button><button data-tab="locker">LOCKER</button><button data-tab="shop">ITEM SHOP</button><button data-tab="career">CAREER</button><button data-tab="vbucks">V-BUCKS</button>
  </nav>
- <div class="account"><span class="currency">◆ 1,500</span><div class="avatar">P</div><span>PLAYER<br><b>LEVEL 42</b></span></div>
+ <div class="currency"><span class="pill">◉ 330</span><span class="pill">☰</span></div>
 </header>
-<div class="hint">Drag to rotate character · Scroll to zoom</div>
-<aside class="left"><div class="season">Season 4 · Superheroes</div><div class="chapter">Battle<br>Pass</div>
- <div class="challenge"><b>WEEKLY CHALLENGES</b><span>Complete challenges to earn rewards</span><div class="progress"><i></i></div></div>
- <div class="challenge"><b>DAILY CHALLENGES</b><span>3 challenges available</span></div>
-</aside>
-<aside class="right"><div class="mode">Solo <small>CHANGE MODE</small></div><div class="party"><div class="partyhead">PARTY UP</div><div class="slot"><strong>1</strong> You</div><div class="slot"><strong>+</strong> Empty</div><div class="slot"><strong>+</strong> Empty</div><div class="slot"><strong>+</strong> Empty</div></div></aside>
-<div class="selector" id="selector" aria-label="Select character">
- <button class="skin selected" style="--skin:#2d7bc5" data-skin="0"><span>RANGER</span></button>
- <button class="skin" style="--skin:#e3b77d" data-skin="1"><span>SCOUT</span></button>
- <button class="skin" style="--skin:#b84c35" data-skin="2"><span>COMMANDO</span></button>
- <button class="skin" style="--skin:#242a38" data-skin="3"><span>SHADOW</span></button>
- <button class="skin" style="--skin:#d7d5c9" data-skin="4"><span>ARCTIC</span></button>
- <button class="skin" style="--skin:#713e9c" data-skin="5"><span>HERO</span></button>
-</div>
-<footer class="bottom"><div class="player"><b>PLAYER ONE</b>Account level 42 · Season 4</div><div class="center-actions"><button class="invite" id="invite">INVITE FRIENDS</button><button class="ready" id="ready">READY</button></div><div class="currency">◆ 1,500</div></footer>
-<div class="toast" id="toast">READY CHECK STARTED</div>
+<section id="playUI">
+ <aside class="leftpanel">
+  <div class="season">CHAPTER 2<strong>SEASON 4</strong></div>
+  <div class="level">LEVEL 250</div><div class="bar"><i></i></div>
+  <div class="paneltitle">QUICK CHALLENGES</div>
+  <div class="challenge"><div class="badge">✦</div><div><b>Superpower Eliminations</b><small>10K XP</small><br>0 / 1</div></div>
+  <div class="challenge"><div class="badge">⚒</div><div><b>Harvest Metal</b><small>10K XP</small><br>0 / 500</div></div>
+  <div class="challenge"><div class="badge">♜</div><div><b>Survive Storm phases</b><small>10K XP</small><br>0 / 5</div></div>
+  <div class="challenge"><div class="badge">◉</div><div><b>Fish at fishing spots</b><small>10K XP</small><br>0 / 5</div></div>
+  <div class="challenge"><div class="badge">♧</div><div><b>Catch fish</b><small>10K XP</small><br>0 / 3</div></div>
+ </aside>
+ <div class="profile">Player <div class="status">Not Ready</div></div>
+ <aside class="rightpanel">
+  <div class="feature"><b>THE NEXUS THREAT</b><br><small>SEASON FEATURE</small></div>
+  <div class="mode"><strong>SQUADS</strong><small>DON'T FILL</small><button class="change" id="changeMode">▣ CHANGE</button></div>
+  <button class="play" id="playBtn"><span>▶ PLAY!</span></button>
+ </aside>
+ <div id="characters"><button class="active" data-char="0">NIGHTFALL</button><button data-char="1">VANGUARD</button><button data-char="2">ROGUE</button></div>
+</section>
+<section id="locker"><div class="title">LOCKER</div><div class="items"><div class="item selected">♜</div><div class="item">✧</div><div class="item">⚔</div><div class="item">☂</div><div class="item">♢</div><div class="item">✦</div><div class="item">♧</div><div class="item">◈</div></div><div class="hint">OUTFIT  •  BACK BLING  •  PICKAXE  •  GLIDER</div></section>
+<section id="battlepass"><div class="title">BATTLE PASS</div><div class="cards"><div class="card">HERO<br>REWARDS</div><div class="card">NEXUS<br>ENERGY</div><div class="card">BONUS<br>STYLES</div></div><div class="hint">SEASON REWARDS — LEVEL UP TO UNLOCK</div></section>
+<div id="toast"></div><footer class="bottom">◈ &nbsp; HOLD TO CHAT <span class="right">✣ EMOTE &nbsp;&nbsp; ◷ SQUAD FORMATION</span></footer>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-const mount=document.querySelector('#scene');
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0x79b8d5); scene.fog=new THREE.Fog(0x9ac9df,18,65);
-const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,150);camera.position.set(0,2.6,9.8);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;mount.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xd8f2ff,0x34465c,2.0));
-const key=new THREE.DirectionalLight(0xffedcf,3.1);key.position.set(-4,8,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
-const fill=new THREE.DirectionalLight(0x62caff,1.7);fill.position.set(5,3,-4);scene.add(fill);
-const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:0x263e52,roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-.03;floor.receiveShadow=true;scene.add(floor);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.2,.035,8,100),new THREE.MeshBasicMaterial({color:0x4ddaff,transparent:true,opacity:.6}));ring.rotation.x=Math.PI/2;ring.position.y=.015;scene.add(ring);
-function mat(c,rough=.75,metal=0){return new THREE.MeshStandardMaterial({color:c,roughness:rough,metalness:metal})}
-const backdrop=new THREE.Group();scene.add(backdrop);
-function box(x,y,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),mat(color));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;backdrop.add(m);return m}
-const hillmat=[0x548a73,0x69977b,0x527d70,0x7a9c85];
-for(let i=0;i<12;i++){let a=i/12*Math.PI*2,r=13+Math.random()*5;let h=2+Math.random()*4;let m=new THREE.Mesh(new THREE.ConeGeometry(3+Math.random()*2,h,5),mat(hillmat[i%4]));m.position.set(Math.cos(a)*r,h/2-1,Math.sin(a)*r-5);m.rotation.y=Math.random()*2;m.receiveShadow=true;backdrop.add(m)}
-// stylized distant superhero-era city and trees
-for(let i=0;i<15;i++){let x=(i-7)*1.5;let h=1.4+Math.random()*3.3;box(x,h/2-0.6,-11-Math.random()*2,.9,h,.9,[0x42647a,0x587b8e,0x38586f][i%3]);}
-for(let i=0;i<18;i++){let x=(Math.random()-.5)*28,z=-3-Math.random()*11;let trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.18,1.3,6),mat(0x584a3c));trunk.position.set(x,.65,z);backdrop.add(trunk);let crown=new THREE.Mesh(new THREE.IcosahedronGeometry(.85+Math.random()*.45,1),mat([0x387e65,0x4a956d,0x679a68][i%3]));crown.position.set(x,1.7,z);crown.castShadow=true;backdrop.add(crown)}
-// character built from original procedural primitives
-const actor=new THREE.Group();scene.add(actor);
-const torsoPivot=new THREE.Group();actor.add(torsoPivot);
-let outfitMat=mat(0x2869a8,.68),darkMat=mat(0x17263b),skinMat=mat(0xc99770),accentMat=mat(0xf0c34d,.45,.15),bootMat=mat(0x101d2b);
-function mesh(geo,material,parent,x,y,z){let o=new THREE.Mesh(geo,material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-const torso=mesh(new THREE.BoxGeometry(.9,1.05,.43),outfitMat,torsoPivot,0,1.65,0);torso.rotation.z=-.035;
-mesh(new THREE.BoxGeometry(.96,.18,.48),accentMat,torsoPivot,0,1.15,0);
-const chest=mesh(new THREE.BoxGeometry(.62,.25,.06),darkMat,torsoPivot,0,1.78,.24);
-const head=mesh(new THREE.SphereGeometry(.31,24,18),skinMat,torsoPivot,0,2.42,0);head.scale.set(.86,1.08,.86);
-const hair=mesh(new THREE.SphereGeometry(.32,18,12,0,Math.PI*2,0,Math.PI*.52),darkMat,torsoPivot,0,2.58,-.015);hair.scale.set(1,.85,1);
-const eyeMat=mat(0x152333,.35);mesh(new THREE.SphereGeometry(.035,10,8),eyeMat,torsoPivot,-.105,2.45,.26);mesh(new THREE.SphereGeometry(.035,10,8),eyeMat,torsoPivot,.105,2.45,.26);
-const arms=[],legs=[];
-for(const side of [-1,1]){
- let arm=new THREE.Group();arm.position.set(side*.57,2.02,0);torsoPivot.add(arm);mesh(new THREE.CapsuleGeometry(.14,.58,4,8),outfitMat,arm,0,-.37,0);mesh(new THREE.SphereGeometry(.145,12,10),skinMat,arm,0,-.78,.02);arms.push(arm);
- let leg=new THREE.Group();leg.position.set(side*.24,1.08,0);actor.add(leg);mesh(new THREE.CapsuleGeometry(.17,.64,4,8),darkMat,leg,0,-.37,0);mesh(new THREE.BoxGeometry(.34,.19,.55),bootMat,leg,0,-.78,.12);legs.push(leg);
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8bc9ee);scene.fog=new THREE.Fog(0x9bcce8,45,150);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,250);camera.position.set(0,7,21);camera.lookAt(0,3,0);
+scene.add(new THREE.HemisphereLight(0xdaf2ff,0x253c5b,2.0));
+const sun=new THREE.DirectionalLight(0xffedce,3.0);sun.position.set(-15,25,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+const mat=(c,m=0,r=.7)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const steel=mat(0x344b60,.75,.38),lightSteel=mat(0x8098a8,.65,.4),dark=mat(0x142b40,.6,.45),yellow=mat(0xffb52e,.25,.5),glass= new THREE.MeshStandardMaterial({color:0x72d7f5,metalness:.4,roughness:.16,transparent:true,opacity:.55}),water=mat(0x176a9c,.35,.24);
+function box(parent,x,y,z,sx,sy,sz,m){let o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cyl(parent,x,y,z,rt,rb,h,m,n=32){let o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,n),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function beam(parent,a,b,r,m){let d=new THREE.Vector3().subVectors(b,a),o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),8),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(o);return o}
+// Ocean and distant horizon
+let sea=new THREE.Mesh(new THREE.PlaneGeometry(240,240),water);sea.rotation.x=-Math.PI/2;sea.position.y=-.45;scene.add(sea);
+for(let i=0;i<18;i++){let cloud=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.17}));cloud.scale.set(4+Math.random()*6,1+Math.random()*1.5,2);cloud.position.set((Math.random()-.5)*100,18+Math.random()*16,-45-Math.random()*30);scene.add(cloud)}
+// Carrier flight deck
+box(scene,0,0,0,54,.7,34,steel);box(scene,0,.37,0,51,.08,31,lightSteel);
+for(let x=-24;x<=24;x+=8){box(scene,x,.43,-1,.08,.025,26,mat(0xd7e7e9));}
+for(let z=-14;z<=14;z+=7){box(scene,0,.44,z,47,.025,.06,mat(0xe4edf0));}
+for(let x=-22;x<=22;x+=5){box(scene,x,.48,14,.22,.04,1.4,yellow)}
+// runway markings
+for(let x=-12;x<=12;x+=3)box(scene,x,.46,8,.12,.03,2.5,mat(0xdce9ed));
+// carrier command tower behind character
+const tower=new THREE.Group();scene.add(tower);tower.position.set(0,0,-12);
+box(tower,0,5,0,17,9,7,steel);box(tower,0,10,0,12,1,6,dark);
+box(tower,0,6,3.58,14,3,.12,glass);box(tower,0,2.5,3.58,15,.35,.2,yellow);
+box(tower,-4,11,0,1,4,1,lightSteel);box(tower,4,11,0,1,4,1,lightSteel);
+for(let x=-6;x<=6;x+=3){box(tower,x,5,3.7,.12,5,.08,dark)}
+// bridge wings and antenna
+box(tower,-12,3,-1,8,.5,4,dark);box(tower,12,3,-1,8,.5,4,dark);
+beam(tower,new THREE.Vector3(-3,10,-2),new THREE.Vector3(-3,15,-2),.12,lightSteel);beam(tower,new THREE.Vector3(4,10,-2),new THREE.Vector3(4,14,-2),.12,lightSteel);
+cyl(tower,0,13,0,.18,.18,5,yellow,12);
+// side catwalks
+for(let side of [-1,1]){box(scene,side*27,2,-5,5,.35,22,dark);for(let z=-15;z<7;z+=3)box(scene,side*27,3,z,.18,2,.18,yellow);box(scene,side*27,4,-5,5,.15,.15,lightSteel)}
+// parked small aircraft silhouettes
+function aircraft(x,z,rot=0){let g=new THREE.Group();scene.add(g);g.position.set(x,1,z);g.rotation.y=rot;let fus=box(g,0,.6,0,1.3,.85,5,dark);let wing=box(g,0,.55,0,8,.22,1.6,steel);box(g,0,.65,-2.5,3,.18,1,lightSteel);for(let s of [-1,1]){cyl(g,s*3.1,.2,1,.38,.38,.6,yellow,12)}}
+aircraft(-17,-5,.18);aircraft(18,-3,-.22);
+// glowing character platform
+const platform=new THREE.Group();scene.add(platform);platform.position.set(0,.58,3);
+cyl(platform,0,0,0,4.8,4.8,.32,dark,64);cyl(platform,0,.2,0,4.35,4.35,.08,mat(0x102b4b,.5,.2),64);
+let ring=cyl(platform,0,.27,0,3.85,3.85,.055,mat(0x16caff,.45,.18),64);ring.material.emissive=new THREE.Color(0x008dff);ring.material.emissiveIntensity=1.2;
+const ring2=new THREE.Mesh(new THREE.TorusGeometry(4.55,.045,8,96),new THREE.MeshBasicMaterial({color:0x43dfff}));ring2.rotation.x=Math.PI/2;ring2.position.y=.2;platform.add(ring2);
+// Character: original neon-outfitted sci-fi wanderer, assembled from 3D shapes
+const hero=new THREE.Group();scene.add(hero);hero.position.set(0,.8,3);
+const cloth=mat(0x171b36,.25,.42),purple=mat(0x9c42ff,.25,.3),skin=mat(0x9b6b50,.05,.55),boots=mat(0x101b2d,.4,.35);
+const emiss= new THREE.MeshStandardMaterial({color:0xe5baff,emissive:0xa000ff,emissiveIntensity:2.2,metalness:.2,roughness:.3});
+function limb(parent,a,b,r1,r2,m){let d=new THREE.Vector3().subVectors(b,a),o=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),12),m);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());o.castShadow=true;parent.add(o);return o}
+function buildHero(style=0){hero.clear();let bodyColor=style===1?mat(0x9b1829,.5,.3):style===2?mat(0x173e61,.4,.35):cloth;let glow=style===1?mat(0xffb32e,.2,.25):style===2?mat(0x3ff2ff,.2,.25):emiss;glow.emissive=new THREE.Color(style===1?0xff6500:style===2?0x00bfff:0xa000ff);glow.emissiveIntensity=1.8;
+ // legs and boots
+ for(let s of [-1,1]){limb(hero,new THREE.Vector3(s*.42,.55,0),new THREE.Vector3(s*.48,1.55,0),.22,.28,bodyColor);box(hero,s*.48,.48,.12,.62,.42,.9,boots)}
+ // long coat body
+ let coat=new THREE.Mesh(new THREE.CylinderGeometry(.48,.95,2.25,8,1),bodyColor);coat.position.y=2.45;coat.castShadow=true;hero.add(coat);
+ // coat front panels and glowing trim
+ for(let s of [-1,1]){let strip=box(hero,s*.43,2.5,.49,.07,2.0,.035,glow);strip.rotation.z=s*.08;limb(hero,new THREE.Vector3(s*.48,3.25,0),new THREE.Vector3(s*.78,2.15,.02),.22,.18,bodyColor);limb(hero,new THREE.Vector3(s*.78,2.15,.02),new THREE.Vector3(s*.83,1.75,.05),.17,.14,bodyColor);box(hero,s*.83,1.7,.1,.34,.28,.34,boots)}
+ cyl(hero,0,3.75,0,.35,.4,.45,skin,20);
+ let head=new THREE.Mesh(new THREE.SphereGeometry(.42,24,20),skin);head.position.y=4.25;head.castShadow=true;hero.add(head);
+ // broad brim hat and crown
+ let brim=cyl(hero,0,4.62,0,.9,.9,.12,bodyColor,32);let crown=cyl(hero,0,4.9,0,.42,.52,.55,bodyColor,24);crown.rotation.z=-.08;
+ let hatBand=cyl(hero,0,4.82,0,.45,.45,.09,glow,24);
+ // shoulder sash
+ let sash=box(hero,0,3.35,.43,1.25,.13,.12,glow);sash.rotation.z=-.5;
+ // coat glowing hem
+ for(let s of [-1,1]){let hem=box(hero,s*.48,1.37,.18,.08,.08,.62,glow);hem.rotation.z=-s*.18}
+ hero.userData.glow=glow;
 }
-// shoulder pads and belt pouches
-for(const s of [-1,1])mesh(new THREE.SphereGeometry(.22,12,10),accentMat,torsoPivot,s*.56,2.02,0).scale.set(1,.65,1);
-mesh(new THREE.BoxGeometry(.2,.24,.12),accentMat,torsoPivot,-.28,1.42,.25);
-const back=mesh(new THREE.BoxGeometry(.55,.62,.2),darkMat,torsoPivot,0,1.72,-.3);
-actor.position.set(.45,0,0);actor.scale.setScalar(1.03);
-const skins=[
- {name:'Ranger',body:0x2869a8,trim:0xf0c34d,skin:0xc99770,hair:0x202a37},
- {name:'Scout',body:0x94734f,trim:0xe4c28c,skin:0xd5a47c,hair:0x49301f},
- {name:'Commando',body:0xa33f32,trim:0xd9b36b,skin:0xc58d69,hair:0x251c1b},
- {name:'Shadow',body:0x202b3d,trim:0x6a8eaa,skin:0x98735f,hair:0x111722},
- {name:'Arctic',body:0xc8d7df,trim:0x5d9dbb,skin:0xd5ae8d,hair:0xabbac5},
- {name:'Hero',body:0x653c91,trim:0x54d9f5,skin:0xc99473,hair:0x271c37}
-];
-function setSkin(i){const s=skins[i];outfitMat.color.setHex(s.body);accentMat.color.setHex(s.trim);skinMat.color.setHex(s.skin);darkMat.color.setHex(s.hair);document.querySelectorAll('.skin').forEach((b,j)=>b.classList.toggle('selected',i===j));toast(s.name+' SELECTED')}
-document.querySelectorAll('.skin').forEach(b=>b.addEventListener('click',()=>setSkin(+b.dataset.skin)));
-let drag=false,lastX=0,rot=0,zoom=9.8;
-renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;rot+=(e.clientX-lastX)*.009;lastX=e.clientX});
-renderer.domElement.addEventListener('pointerup',()=>drag=false);
-renderer.domElement.addEventListener('wheel',e=>{zoom=Math.max(7,Math.min(13,zoom+e.deltaY*.008));camera.position.z=zoom});
-function toast(msg){let t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>t.classList.remove('show'),1900)}
-document.querySelector('#ready').addEventListener('click',e=>{let b=e.currentTarget;b.textContent=b.textContent==='READY'?'CANCEL':'READY';toast(b.textContent==='CANCEL'?'MATCHMAKING READY (DEMO)':'READY CHECK CANCELLED')});
-document.querySelector('#invite').addEventListener('click',()=>toast('PARTY INVITES WILL BE AVAILABLE IN MULTIPLAYER'));
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');toast(b.dataset.tab+' — MENU PREVIEW')}));
-document.querySelector('.mode').addEventListener('click',()=>toast('SOLO SELECTED · MODE SELECTOR COMING SOON'));
-function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
-const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();actor.rotation.y=rot+Math.sin(t*.45)*.035;actor.position.y=Math.sin(t*1.7)*.035;torsoPivot.rotation.z=Math.sin(t*1.1)*.018;arms[0].rotation.z=.04+Math.sin(t*1.3)*.025;arms[1].rotation.z=-.04-Math.sin(t*1.3)*.025;legs[0].rotation.x=Math.sin(t*.9)*.012;legs[1].rotation.x=-Math.sin(t*.9)*.012;ring.rotation.z=t*.12;renderer.render(scene,camera)}
-animate();setTimeout(()=>{let l=document.querySelector('#loading');l.style.opacity=0;setTimeout(()=>l.remove(),550)},700);
+buildHero(0);
+const clock=new THREE.Clock();let drag=false,lastX=0,rot=0;
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(drag){rot+=(e.clientX-lastX)*.012;lastX=e.clientX;hero.rotation.y=rot}});
+canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);
+function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();hero.position.y=.8+Math.sin(t*1.8)*.035;hero.rotation.y=rot+Math.sin(t*.45)*.035;platform.rotation.y=t*.08;ring.material.emissiveIntensity=1.0+.35*Math.sin(t*2.5);renderer.render(scene,camera)}animate();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const tabs=document.querySelectorAll('.nav button'),playUI=document.querySelector('#playUI'),locker=document.querySelector('#locker'),bp=document.querySelector('#battlepass');
+function tab(name){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));playUI.style.display=name==='play'?'block':'none';locker.style.display=name==='locker'?'block':'none';bp.style.display=name==='battlepass'?'block':'none';if(name!=='play'&&name!=='locker'&&name!=='battlepass')toast(name.toUpperCase()+' section preview');}
+tabs.forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+const chars=document.querySelectorAll('#characters button');chars.forEach(b=>b.addEventListener('click',()=>{chars.forEach(x=>x.classList.remove('active'));b.classList.add('active');buildHero(+b.dataset.char);hero.rotation.y=rot;toast(b.textContent+' selected')}));
+let modes=['SQUADS','DUOS','SOLO'];let mi=0;document.querySelector('#changeMode').onclick=()=>{mi=(mi+1)%modes.length;document.querySelector('.mode strong').textContent=modes[mi]};
+document.querySelector('#playBtn').onclick=()=>{document.querySelector('.profile .status').textContent='READY';document.querySelector('.profile .status').style.color='#7dffad';toast('READY — matchmaking is a visual prototype')};
+function toast(s){let el=document.querySelector('#toast');el.textContent=s;el.style.display='block';clearTimeout(window.tt);window.tt=setTimeout(()=>el.style.display='none',2200)}
+document.querySelectorAll('.item').forEach(el=>el.onclick=()=>{document.querySelectorAll('.item').forEach(x=>x.classList.remove('selected'));el.classList.add('selected')});
 </script>
 </body></html>
